@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Official Manchester United Invitation 🔴</title>
+    <!-- Mengambil Font Gahar & Elegan dari Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Playfair+Display:ital,wght@0,600;1,400&family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+        body {
+            background-color: #0c0c0c;
+            background-image: radial-gradient(circle, #1a1a1a 0%, #050505 100%);
+            font-family: 'Poppins', sans-serif;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow-x: hidden;
+            color: #ffffff;
+        }
+
+        /* --- HALAMAN DEPAN / COVER UNDANGAN --- */
+        .cover-layer {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, #1a1a1a 0%, #da291c 100%);
+            z-index: 100;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            transition: transform 1s ease-in-out;
+            padding: 20px;
+        }
+        .cover-content {
+            border: 2px solid #fbe122; /* Bingkai Emas MU */
+            padding: 40px 20px;
+            border-radius: 4px;
+            background: rgba(0, 0, 0, 0.85);
+            max-width: 420px;
+            width: 100%;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.5);
+        }
+        .cover-badge {
+            width: 90px;
+            height: 90px;
+            margin-bottom: 20px;
+        }
+        .cover-title {
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: 3.5rem;
+            color: #da291c;
+            letter-spacing: 2px;
+            line-height: 1;
+            margin-bottom: 10px;
+        }
+        .cover-subtitle {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.1rem;
+            font-style: italic;
+            color: #fbe122;
+            margin-bottom: 35px;
+        }
+        .btn-open {
+            background: #da291c;
+            color: white;
+            border: 1px solid #fbe122;
+            padding: 14px 40px;
+            font-size: 1rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            cursor: pointer;
+            box-shadow: 0 5px 15px rgba(218, 41, 28, 0.4);
+            transition: 0.3s;
+        }
+        .btn-open:hover {
+            background: #fbe122;
+            color: #000;
+            transform: scale(1.05);
+        }
+
+        /* --- KONTEN UTAMA UNDANGAN --- */
+        .invitation-container {
+            background: #141414;
+            max-width: 450px;
+            width: 100%;
+            margin: 20px;
+            padding: 35px 25px;
+            box-shadow: 0 20px 50px rgba(218, 41, 28, 0.15);
+            border: 1px solid #333;
+            text-align: center;
+            position: relative;
+            z-index: 10;
+            opacity: 0;
+            transform: translateY(20px);
+            transition: opacity 1s ease, transform 1s ease;
+        }
+        /* Garis Ornamen Dalam */
+        .invitation-container::before {
+            content: '';
+            position: absolute;
+            top: 15px; left: 15px; right: 15px; bottom: 15px;
+            border: 1px solid rgba(251, 225, 34, 0.3);
+            pointer-events: none;
+        }
+
+        .header-text {
+            font-size: 0.8rem;
+            letter-spacing: 4px;
+            text-transform: uppercase;
+            color: #fbe122;
+            margin-bottom: 15px;
+            font-weight: 700;
+        }
+
+        h1 {
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: 3rem;
+            color: #ffffff;
+            letter-spacing: 1px;
+            margin-bottom: 5px;
+        }
+        
+        .badge-text {
+            color: #da291c;
+            font-weight: bold;
+            letter-spacing: 2px;
+            font-size: 0.9rem;
+            margin-bottom: 25px;
+            text-transform: uppercase;
+        }
+
+        /* Slide Galeri Foto */
+        .gallery-section {
+            margin: 25px 0;
+        }
+        .photo-card {
+            background: #1f1f1f;
+            padding: 12px;
+            border: 1px solid #2a2a2a;
+        }
+        .gallery-img {
+            width: 100%;
+            height: 260px;
+            object-fit: cover;
+            border-bottom: 3px solid #da291c;
+            transition: opacity 0.4s ease;
+        }
+        .quotes-text {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.15rem;
+            line-height: 1.6;
+            color: #fbe122;
+            font-style: italic;
+            margin-top: 15px;
+            min-height: 90px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 0 10px;
+        }
+
+        .btn-next {
+            background: #da291c;
+            color: white;
+            border: none;
+            padding: 14px 0;
+            font-size: 0.95rem;
+            font-weight: 700;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            cursor: pointer;
+            transition: 0.3s;
+            width: 100%;
+            margin-top: 15px;
+        }
+        .btn-next:hover {
+            background: #ffffff;
+            color: #da291c;
+        }
+
+        /* Efek Kilatan Sihir Merah/Emas di Latar Belakang */
+        .sparkle {
+            position: absolute;
+            color: #da291c;
+            opacity: 0.4;
+            font-size: 14px;
+            top: -20px;
+            z-index: 1;
+            user-select: none;
+            pointer-events: none;
+            animation: fall linear infinite;
+        }
+        @keyframes fall {
+            to { transform: translateY(105vh) translateX(50px) rotate(360deg); }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- LAGU BACKSOUND: Anthem Glory Glory Manchester United -->
+    <audio id="bg-music" loop>
+        <source src="Mu.mp3" type="audio/mpeg">
+    </audio>
+
+    <!-- 1. HALAMAN DEPAN (COVER UNDANGAN) -->
+    <div class="cover-layer" id="cover">
+        <div class="cover-content">
+            <!-- Menampilkan placeholder logo MU, jika ada file asli otomatis terganti -->
+            <img class="cover-badge" src="foto-utama.jpg" alt="MU Logo" onerror="this.src='https://upload.wikimedia.org/wikipedia/en/7/7a/Manchester_United_FC_crest.svg'">
+            <h2 class="cover-title">Official Invitation</h2>
+            <p class="cover-subtitle">To Join The Theatre of Dreams</p>
+            <button class="btn-open" onclick="bukaUndangan()">Open Invitation ✉️</button>
+        </div>
+    </div>
+
+    <!-- 2. WADAH UTAMA ISI UNDANGAN -->
+    <div class="invitation-container" id="main-content">
+        <p class="header-text">Theatre of Dreams</p>
+        <h1>MANCHESTER UNITED</h1>
+        <p class="badge-text">Are You Ready to Be a Red Devil?</p>
+        
+        <!-- SLIDE INTERAKTIF: 5 FOTO & QUOTES -->
+        <div class="gallery-section">
+            <div class="photo-card">
+                <img class="gallery-img" id="gallery-img" src="foto1.jpg" alt="MU History" onerror="this.src='https://placehold.co/400x260/da291c/ffffff?text=Manchester+United'">
+                <p class="quotes-text" id="quotes-box">
+                    "If you ever go to Manchester, you will see that Manchester United is not just a football club, it’s a way of life."
+                </p>
+            </div>
+        </div>
+
+        <button class="btn-next" id="action-btn" onclick="nextSlide()">Next Chapter 🔴</button>
+    </div>
+
+    <script>
+        const music = document.getElementById("bg-music");
+        const cover = document.getElementById("cover");
+        const mainContent = document.getElementById("main-content");
+        
+        const galleryImg = document.getElementById("gallery-img");
+        const quotesBox = document.getElementById("quotes-box");
+        const actionBtn = document.getElementById("action-btn");
+
+        // DATA 5 FOTO & QUOTES LEGENDARIS MANCHESTER UNITED
+        const muSlides = [
+            {
+                img: "Sir Alex Ferguson.jpg",
+                quotes: '"If you ever go to Manchester, you will see that Manchester United is not just a football club, it’s a way of life." — Sir Bobby Charlton'
+            },
+            {
+                img: "Keindahan.jpg",
+                quotes: '"This is Old Trafford, The Theatre of Dreams. Here, we don\'t just play football; we create legends and eternalize history."'
+            },
+            {
+                img: "Aksi mu lap.jpg",
+                quotes: '"I tell you, the player who doesn\'t feel proud to wear the Manchester United shirt shouldn\'t be here." — Sir Alex Ferguson'
+            },
+            {
+                img: "fansmu.jpg",
+                quotes: '"United fans are the best in the world. Once a Red, Always a Red. We stand together through the highs and the lows."'
+            },
+            {
+                img: "Kejayaan mu.jpg",
+                quotes: '"Glory, Glory, Manchester United! Join us, feel the pride, and let\'s march together to conquer the world!" 🏆'
+            }
+        ];
+
+        let currentSlide = 0;
+
+        function bukaUndangan() {
+            music.play().catch(err => console.log("Audio play deferred"));
+            cover.style.transform = "translateY(-100%)";
+            
+            setTimeout(() => {
+                cover.style.display = "none";
+                mainContent.style.opacity = "1";
+                mainContent.style.transform = "translateY(0)";
+            }, 800);
+        }
+
+        function nextSlide() {
+            currentSlide++;
+
+            if (currentSlide < muSlides.length) {
+                galleryImg.style.opacity = 0;
+                setTimeout(() => {
+                    galleryImg.src = muSlides[currentSlide].img;
+                    quotesBox.innerText = muSlides[currentSlide].quotes;
+                    galleryImg.style.opacity = 1;
+                }, 200);
+
+                if (currentSlide === muSlides.length - 1) {
+                    actionBtn.innerText = "Accept Invitation & Join Now! 👹";
+                    actionBtn.style.background = "#fbe122";
+                    actionBtn.style.color = "#000";
+                }
+            } else {
+                alert("Welcome to the Biggest Family in the World! GLORY GLORY MANCHESTER UNITED! 🔴👹🏆");
+                currentSlide = -1;
+                nextSlide();
+            }
+        }
+
+        // Efek partikel merah/emas berguguran di background
+        function createSparkle() {
+            const sparkle = document.createElement('div');
+            sparkle.classList.add('sparkle');
+            
+            const elements = ['🔴', '✨', '⚡', '🏆'];
+            sparkle.innerHTML = elements[Math.floor(Math.random() * elements.length)];
+            
+            sparkle.style.left = Math.random() * 100 + 'vw';
+            sparkle.style.animationDuration = Math.random() * 3 + 2 + 's';
+            sparkle.style.fontSize = Math.random() * 14 + 10 + 'px';
+            document.body.appendChild(sparkle);
+            
+            setTimeout(() => { sparkle.remove(); }, 5000);
+        }
+        setInterval(createSparkle, 300);
+    </script>
+</body>
+</html>
